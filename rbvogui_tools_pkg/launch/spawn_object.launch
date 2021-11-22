@@ -10,7 +10,7 @@
     <arg name="z" default="0.0" />
     <arg name="yaw" default="0.0" />
     
-    <arg name="sdf_object_file" value="$(find $(arg object_unique_name))/models/$(arg object_model_name)/model.sdf"/>
+    <arg name="sdf_object_file" value="$(eval find(models_package_name) + '/models/' + object_model_name + '/model.sdf')"/>
     
     
     <include file="$(find spawn_robot_tools_pkg)/launch/spawn_sdf.launch">
