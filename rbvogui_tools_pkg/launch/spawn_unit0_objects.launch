@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+    
+    <include file="$(find rbvogui_tools_pkg)/launch/spawn_object.launch">
+        <arg name="models_package_name" value="dynamic_objects" />
+        <arg name="object_model_name" value="dodecahedron" />
+        <arg name="object_unique_name" value="dodecahedron_1" />
+        <arg name="x" value="0.0" />
+        <arg name="y" value="0.2" />
+        <arg name="z" value="1.0" />
+        <arg name="yaw" value="0.0" />
+    </include>
+    
+</launch>
