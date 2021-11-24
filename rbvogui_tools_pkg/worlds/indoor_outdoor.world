@@ -10,21 +10,29 @@
     </gui>
 
     <physics type="ode">
-      <gravity>0 0 -9.81</gravity>
+      <gravity>0 0 -9.8</gravity>
       <ode>
         <solver>
-          <type>world</type>
-          <iters>500</iters>
+          <!--type>quick</type>
+          <dt>0.001</dt>
+          <iters>40</iters>
+          <sor>1.0</sor -->
+          <!-- type>quick</type>
+          <dt>0.01</dt>
+          <iters>20</iters>
+          <sor>1.0</sor -->
+          <type>quick</type>
+          <!--dt>0.001</dt-->
+          <iters>20</iters>
           <sor>1.0</sor>
         </solver>
         <constraints>
           <cfm>0.0</cfm>
           <erp>0.2</erp>
-          <contact_max_correcting_vel>0.1</contact_max_correcting_vel>
+          <contact_max_correcting_vel>100.0</contact_max_correcting_vel>
           <contact_surface_layer>0.0</contact_surface_layer>
         </constraints>
       </ode>
-      <real_time_update_rate>1000</real_time_update_rate>
       <max_step_size>0.001</max_step_size>
     </physics>
 
@@ -81,16 +89,113 @@
     </model>
 
     <include>
-      <uri>model://town1</uri>
+      <uri>model://vaporware_terrain</uri>
       <pose>0 0 -0.189298 0 0 0</pose>
     </include>
 
-    
+    <include>
+      <uri>model://victorian_room</uri>
+      <pose>0 0 0.0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://woods</uri>
+      <pose>25.865902 20.268799 0.0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://rockcube</uri>
+      <name>rockcube1</name>
+      <pose>24.338921 18.746258 0.200878 0 0 0</pose>
+    </include>
+
+    <include>
+        <uri>model://rockcube</uri>
+        <name>rockcube2</name>
+        <pose>-2.864304 -9.371196 0.200878 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://gamegirl</uri>
+      <pose>24.338921 18.746258 1.0 0 0 0</pose>
+    </include>
 
    <!-- LIGHTS -->
 
-    <light name='user_point_light_0' type='point'>
+        <light name='user_point_light_0' type='point'>
       <pose frame=''>7.1 0.0 3.0 0 0 0</pose>
+      <diffuse>0.2 0.2 0.2 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>10</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+    </light>
+
+    <light name='user_point_light_1' type='point'>
+      <pose frame=''>-7.1 0.0 3.0 0 0 0</pose>
+      <diffuse>0.2 0.2 0.2 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>10</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+    </light>
+
+    <light name='user_point_light_2' type='point'>
+      <pose frame=''>7.1 -16.0 3.0 0 0 0</pose>
+      <diffuse>0.2 0.2 0.2 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>10</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+    </light>
+
+
+    <light name='user_point_light_3' type='point'>
+      <pose frame=''>-7.1 -16.0 3.0 0 0 0</pose>
+      <diffuse>0.2 0.2 0.2 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>10.0</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+    </light>
+
+
+    <light name='user_point_light_4' type='point'>
+      <pose frame=''>7.1 13.0 3.0 0 0 0</pose>
+      <diffuse>0.2 0.2 0.2 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>10.0</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+    </light>
+
+    <light name='user_point_light_5' type='point'>
+      <pose frame=''>-7.1 13.0 3.0 0 0 0</pose>
       <diffuse>0.2 0.2 0.2 1</diffuse>
       <specular>0.1 0.1 0.1 1</specular>
       <attenuation>
