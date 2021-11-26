@@ -89,13 +89,18 @@
     </model>
 
     <include>
-      <uri>model://cube_terrain</uri>
+      <uri>model://vaporware_terrain</uri>
       <pose>0 0 -0.189298 0 0 0</pose>
     </include>
 
     <include>
-      <uri>model://cube_house</uri>
-      <pose>0 0 -0.128669 0 0 0</pose>
+      <uri>model://victorian_room</uri>
+      <pose>0 0 -0.092552 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://woods</uri>
+      <pose>25.865902 20.268799 0.0 0 0 0</pose>
     </include>
 
     <include>
@@ -107,7 +112,7 @@
     <include>
         <uri>model://rockcube</uri>
         <name>rockcube2</name>
-        <pose>6.986250 -5.011189 0.200878 0 0 0</pose>
+        <pose>-2.864304 -9.371196 0.200878 0 0 0</pose>
     </include>
 
     <include>
