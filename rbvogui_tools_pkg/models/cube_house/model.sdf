@@ -19,7 +19,7 @@
         <pose frame=''>0 0 0 0 -0 0</pose>
         <geometry>
           <mesh>
-            <uri>model://cube_house/meshes/cube_house.dae</uri>
+            <uri>model://cube_house/meshes/cube_house.stl</uri>
             <scale>1.0 1.0 1.0</scale>
           </mesh>
         </geometry>
