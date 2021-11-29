@@ -6,7 +6,7 @@
         <pose frame=''>0 0 0 0 -0 0</pose>
         <geometry>
           <mesh>
-            <uri>model://vaporware_terrain/meshes/terrain.stl</uri>
+            <uri>model://vaporware_terrain/meshes/vaporware_terrain.dae</uri>
             <scale>1.0 1.0 1.0</scale>
           </mesh>
         </geometry>
