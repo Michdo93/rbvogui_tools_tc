@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <launch>
-
+  <arg name="odom_tf_publish" default="true"/> 
   <!-- What simulator config package to use -->
   <arg name="simulation_package" default="$(optenv SIMULATION_CONFIG_PACKAGE rbvogui_gazebo)"/>
   <arg name="config_package" default="$(optenv CONFIG_PACKAGE rbvogui_gazebo)"/>
@@ -110,6 +110,7 @@
     <arg name="launch_pad" value="$(arg launch_pad)"/>
     <arg name="pad_config_file" value="$(arg pad_config_file)"/>
     <arg name="pad_config_path" value="$(arg pad_config_path)"/>
+    <arg name="odom_tf_publish" value="$(arg odom_tf_publish)"/> 
   </include>
 
 
