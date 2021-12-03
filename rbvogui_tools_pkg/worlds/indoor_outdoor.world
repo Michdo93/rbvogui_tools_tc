@@ -120,6 +120,33 @@
       <pose>24.338921 18.746258 1.0 0 0 0</pose>
     </include>
 
+
+    <include>
+      <uri>model://hedge</uri>
+      <name>hedge1</name>
+      <pose>-2.0 12 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://hedge</uri>
+      <name>hedge2</name>
+      <pose>4.587656 12 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>model://hedge</uri>
+      <name>hedge3</name>
+      <pose>11.863424 12.779835 0 0 0 -1.505772</pose>
+    </include>
+
+    <include>
+      <uri>model://hedge</uri>
+      <name>hedge4</name>
+      <pose>17.283186 17.773863 0 0 0 2.379155</pose>
+    </include>
+
+    
+
    <!-- LIGHTS -->
 
         <light name='user_point_light_0' type='point'>
