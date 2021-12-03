@@ -12,22 +12,14 @@
 #include <robot_localization/navsat_conversions.h>
 #include <tf/transform_listener.h>
 
-double latiPoint_raw = 0, longiPoint_raw = 0, latiPoint_filtered = 0,
-       longiPoint_filtered = 0;
-double utmX_raw = 0, utmY_raw = 0, utmX_filtered = 0, utmY_filtered = 0;
+double latiPoint_filtered = 0, longiPoint_filtered = 0;
+double utmX_filtered = 0, utmY_filtered = 0;
 double collection_time;
-std::string utmZone, path_local_filtered, path_local_raw, path_abs_filtered,
-    path_abs_raw, gps_path_ros_pkg, raw_gps_topic, filtered_gps_topic;
+std::string utmZone, path_local_filtered, path_abs_filtered, gps_path_ros_pkg,
+    filtered_gps_topic;
 bool collect_request = true;
 bool continue_collection = true;
-std::string end_button_sym, collect_button_sym;
-int end_button_num = 0, collect_button_num = 0, numWaypoints = 0,
-    numWaypoint_clusters = 0, numPoints;
-
-void raw_gps_CB(const sensor_msgs::NavSatFix gps_msg) {
-  latiPoint_raw = gps_msg.latitude;
-  longiPoint_raw = gps_msg.longitude;
-}
+int numWaypoints = 0, numPoints;
 
 void filtered_gps_CB(const sensor_msgs::NavSatFix gps_msg) {
   latiPoint_filtered = gps_msg.latitude;
@@ -41,62 +33,55 @@ int main(int argc, char **argv) {
   ros::NodeHandle n;
 
   // Get params
-  ros::param::get("/outdoor_waypoint_nav/collect_button_num",
-                  collect_button_num);
-  ros::param::get("/outdoor_waypoint_nav/end_button_num", end_button_num);
+
   ros::param::get("/outdoor_waypoint_nav/filtered_coordinates_file",
                   path_local_filtered);
-  ros::param::get("/outdoor_waypoint_nav/raw_coordinates_file", path_local_raw);
   ros::param::get("/outdoor_waypoint_nav/gps_path_ros_pkg", gps_path_ros_pkg);
-  ros::param::get("/outdoor_waypoint_nav/collect_button_sym",
-                  collect_button_sym);
-  ros::param::get("/outdoor_waypoint_nav/end_button_sym", end_button_sym);
+
   ros::param::get("/outdoor_waypoint_nav/num_points", numPoints);
   ros::param::get("/outdoor_waypoint_nav/collection_time", collection_time);
 
-  ros::param::get("/outdoor_waypoint_nav/raw_gps_topic", raw_gps_topic);
-  ros::param::get("/outdoor_waypoint_nav/filtered_gps_topic", filtered_gps_topic);
+  ros::param::get("/outdoor_waypoint_nav/filtered_gps_topic",
+                  filtered_gps_topic);
 
   // Initialize time and set rates
   ros::Time::init();
-  ros::Rate rate1(1);
+  double waypoint_saving_rate = 1.0 / collection_time;
+  ROS_INFO("Saving Waypoints Rate ==> %f", waypoint_saving_rate);
+  ros::Rate rate1(waypoint_saving_rate);
 
   // Subscribe to topics
-  // "/navsat/fix"
-  ros::Subscriber sub_gps_raw = n.subscribe(raw_gps_topic, 100, raw_gps_CB);
   // "/outdoor_waypoint_nav/gps/filtered"
   ros::Subscriber sub_gps_filtered =
       n.subscribe(filtered_gps_topic, 100, filtered_gps_CB);
 
   // Read file path and create/open file
-  std::string path_abs_raw =
-      ros::package::getPath(gps_path_ros_pkg) + path_local_raw;
   std::string path_abs_filtered =
       ros::package::getPath(gps_path_ros_pkg) + path_local_filtered;
-  std::ofstream coordFile_raw(path_abs_raw.c_str());
+
   std::ofstream coordFile_filtered(path_abs_filtered.c_str());
 
-  ROS_INFO("Saving raw coordinates to: %s", path_abs_raw.c_str());
   ROS_INFO("Saving filtered coordinates to: %s", path_abs_filtered.c_str());
 
-  // Give instructions:
-  ROS_INFO("Press %s button to collect and store waypoint.",
-           collect_button_sym.c_str());
-  ROS_INFO("Press %s button to end waypoint collection.",
-           end_button_sym.c_str());
-  std::cout << std::endl;
+  if (coordFile_filtered.is_open()) {
+    while (numWaypoints < numPoints) {
 
-  if (coordFile_raw.is_open() && coordFile_filtered.is_open()) {
-    while (continue_collection) {
+      ROS_INFO("Waypoint Start Sleep");
+      rate1.sleep();
+      ROS_INFO("Waypoint End Sleep");
       ros::spinOnce();
+
       if (collect_request == true) {
 
         // write waypoint
         std::cout << std::endl;
-        ROS_INFO("Collecting new set of waypoints...");
-        numWaypoint_clusters++;
+        ROS_INFO("Collecting new WayPoint...%d", numWaypoints);
+        numWaypoints++;
 
         // collect one filtered point
+        ROS_INFO("CB latiPoint_filtered  ==> %lf", latiPoint_filtered);
+        ROS_INFO("CB longiPoint_filtered  ==> %lf", longiPoint_filtered);
+
         RobotLocalization::NavsatConversions::LLtoUTM(
             latiPoint_filtered, longiPoint_filtered, utmY_filtered,
             utmX_filtered, utmZone);
@@ -104,37 +89,22 @@ int main(int argc, char **argv) {
                            << utmX_filtered << " " << utmY_filtered
                            << std::endl;
 
-        // collect 30 raw points at 5 hz
-        for (int i = 0; i < numPoints; i++) {
-          ros::spinOnce();
-          RobotLocalization::NavsatConversions::LLtoUTM(
-              latiPoint_raw, longiPoint_raw, utmY_raw, utmX_raw, utmZone);
-          coordFile_raw << std::fixed << std::setprecision(8) << utmX_raw << " "
-                        << utmY_raw << std::endl;
-          numWaypoints++;
-          ROS_INFO("Collected GPS Point Number %d.", numWaypoints);
-          ros::Duration(collection_time).sleep();
-        }
+        ROS_INFO("CB utmX_filtered  ==> %lf", utmX_filtered);
+        ROS_INFO("CB utmY_filtered  ==> %lf", utmY_filtered);
 
-        ROS_INFO("You have collected another waypoint cluster!");
-        ROS_INFO("Press %s button to collect and store another waypoint.",
-                 collect_button_sym.c_str());
-        ROS_INFO("Press %s button to end waypoint collection.",
-                 end_button_sym.c_str());
+        ROS_INFO("Waypoint collected");
 
       } else {
       }
-      rate1.sleep();
     }
   } else {
     ROS_ERROR("Unable to open file.");
     ROS_INFO("Exiting..");
   }
 
-  ROS_INFO("Closed waypoint files, you have collected %d waypoint clusters and "
+  ROS_INFO("Closed waypoint files, you have collected "
            "%d waypoints",
-           numWaypoint_clusters, numWaypoints);
-  coordFile_raw.close();
+           numWaypoints);
   coordFile_filtered.close();
   ROS_INFO("Ending node...");
   ros::shutdown();
