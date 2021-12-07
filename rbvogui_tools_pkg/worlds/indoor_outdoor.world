@@ -106,13 +106,19 @@
     <include>
       <uri>model://rockcube</uri>
       <name>rockcube1</name>
-      <pose>24.338921 18.746258 0.200878 0 0 0</pose>
+      <pose>24.338921 18.746258 -0.001038 0 0 0</pose>
     </include>
 
     <include>
         <uri>model://rockcube</uri>
         <name>rockcube2</name>
-        <pose>-2.864304 -9.371196 0.200878 0 0 0</pose>
+        <pose>-2.864304 -9.371196 -0.001038 0 0 0</pose>
+    </include>
+
+<include>
+      <uri>model://rockcube</uri>
+      <name>rockcubeX</name>
+      <pose>24.338921 17.805714 -0.001038 0 0 0</pose>
     </include>
 
     <include>
