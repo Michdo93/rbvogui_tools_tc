@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<launch>
+    
+    <include file="$(find rbvogui_tools_pkg)/launch/start_robot_without_navigation.launch">
+        <arg name="robot_model" value="rbvogui" />
+        <arg name="robot_xacro" value="rbvogui_std_ur5_rg2.urdf.xacro" />
+        <arg name="launch_arm" value="true" />
+        <arg name="arm_manufacturer" value="ur" />
+        <arg name="arm_model" value="ur5" />
+        <arg name="launch_gripper" value="true" />
+        <arg name="gripper_manufacturer" value="onrobot" />
+        <arg name="gripper_model" value="rg2" />
+        <arg name="run_localization" value="true" />
+        <arg name="run_navigation" value="true" />
+        <arg name="world_package" value="rbvogui_tools_pkg"/>
+        <arg name="world" value="worlds/indoor_outdoor.world" />
+        <arg name="world_file" value="$(find rbvogui_tools_pkg)/worlds/indoor_outdoor.world"/> 
+        <arg name="x_init_pose" value="-1.55"/>
+        <arg name="y_init_pose" value="-5.05"/>
+        <arg name="z_init_pose" value="0.0"/>
+        <arg name="a_init_pose" value="0.0"/>
+        <arg name="odom_tf_publish" value="true"/> 
+    </include>
+    
+</launch>
