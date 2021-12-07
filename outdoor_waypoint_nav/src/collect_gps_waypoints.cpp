@@ -38,6 +38,8 @@ int main(int argc, char **argv) {
   ros::param::get("/outdoor_waypoint_nav/num_points", numPoints);
   ros::param::get("/outdoor_waypoint_nav/collection_time", collection_time);
 
+  ros::param::get("/outdoor_waypoint_nav/collection_time", collection_time);
+
   ros::Rate rate1(collection_time);
 
   // Read file path and create/open file
@@ -57,45 +59,45 @@ int main(int argc, char **argv) {
   std::ofstream coordFile(path_abs_filtered.c_str());
   ROS_INFO("Saving coordinates to: %s", path_abs_filtered.c_str());
 
+  time_last = ros::Time::now();
+
   if (coordFile.is_open()) {
     while (numWaypoints < numPoints) {
 
       ros::spinOnce();
-      time_current = ros::Time::now();
 
-      if (time_current - time_last > duration_min) {
-        ROS_INFO("Spinning...numWaypoints=%d, numPoints=%d", numWaypoints,
-                 numPoints);
-        // Check that there was sufficient change in position between points
-        // This makes the move_base navigation smoother and stops points from
-        // being collected twice
-        double difference_lat =
-            abs((lati_point - lati_last) * pow(10, 6)) * pow(10, -6);
-        double difference_long =
-            abs((longi_point - longi_last) * pow(10, 6)) * pow(10, -6);
+      ROS_INFO("Next...numWaypoints=%d, numPoints=%d", numWaypoints, numPoints);
+      // Check that there was sufficient change in position between points
+      // This makes the move_base navigation smoother and stops points from
+      // being collected twice
+      double difference_lat =
+          abs((lati_point - lati_last) * pow(10, 6)) * pow(10, -6);
+      double difference_long =
+          abs((longi_point - longi_last) * pow(10, 6)) * pow(10, -6);
 
-        if ((difference_lat > min_coord_change) ||
-            (difference_long > min_coord_change)) {
-          // write waypoint
-          ROS_INFO("Start Save Waypoint...Writing Waypoint");
-          std::cout << std::endl;
-          numWaypoints++;
-          coordFile << std::fixed << std::setprecision(8) << lati_point << " "
-                    << longi_point << std::endl;
-          lati_last = lati_point;
-          longi_last = longi_point;
-        } else { // do not write waypoint
-          ROS_WARN("Waypoint not saved, you have not moved enough");
-          ROS_WARN("New Latitude: %f   Last Latitude: %f \n", lati_point,
-                   lati_last);
-          ROS_WARN("New Longitude: %f   Last Longitude: %f \n", longi_point,
-                   longi_last);
-        }
-        time_last = time_current;
-      } else {
-        rate1.sleep();
+      if ((difference_lat > min_coord_change) ||
+          (difference_long > min_coord_change)) {
+        // write waypoint
+        ROS_INFO("Start Save Waypoint...Writing Waypoint");
+        std::cout << std::endl;
+        numWaypoints++;
+        coordFile << std::fixed << std::setprecision(8) << lati_point << " "
+                  << longi_point << std::endl;
+        lati_last = lati_point;
+        longi_last = longi_point;
+      } else { // do not write waypoint
+        ROS_WARN("Waypoint not saved, you have not moved enough "
+                 "min_coord_change=%fl",
+                 min_coord_change);
+        ROS_WARN("New Latitude: %f   Last Latitude: %f \n", lati_point,
+                 lati_last);
+        ROS_WARN("New Longitude: %f   Last Longitude: %f \n", longi_point,
+                 longi_last);
       }
-      ros::spinOnce();
+
+      ROS_INFO("Sleeping...");
+      rate1.sleep();
+      ROS_INFO("Sleeping...Done");
     }
 
     coordFile.close();
