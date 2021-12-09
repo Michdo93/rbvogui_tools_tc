@@ -3,7 +3,7 @@
   <world name="default">
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose frame=''>-0.23904 -19.0487 0.901345 -0 0.071456 1.52819</pose>
+        <pose frame=''>22.362637 17.427071 1.133070 -0 0.319455 0.360190</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>
@@ -104,26 +104,20 @@
     </include>
 
     <include>
-      <uri>model://rockcube</uri>
-      <name>rockcube1</name>
-      <pose>24.338921 18.746258 -0.001038 0 0 0</pose>
+      <uri>model://rockcube_table</uri>
+      <name>rockcube_table</name>
+      <pose>24.338921 18.549221 0.188600 0 0 0</pose>
     </include>
 
     <include>
         <uri>model://rockcube</uri>
-        <name>rockcube2</name>
+        <name>rockcube</name>
         <pose>-2.864304 -9.371196 -0.001038 0 0 0</pose>
-    </include>
-
-<include>
-      <uri>model://rockcube</uri>
-      <name>rockcubeX</name>
-      <pose>24.338921 17.805714 -0.001038 0 0 0</pose>
     </include>
 
     <include>
       <uri>model://gamegirl</uri>
-      <pose>24.338921 18.746258 1.0 0 0 0</pose>
+      <pose>24.218468 18.581744 0.5 0 0 0</pose>
     </include>
 
 

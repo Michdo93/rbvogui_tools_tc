@@ -19,7 +19,7 @@
         <arg name="x_init_pose" value="24.338921"/>
         <arg name="y_init_pose" value="17.805714"/>
         <arg name="z_init_pose" value="0.0"/>
-        <arg name="a_init_pose" value="0.0"/>
+        <arg name="a_init_pose" value="1.57"/>
         <arg name="odom_tf_publish" value="true"/> 
     </include>
     
