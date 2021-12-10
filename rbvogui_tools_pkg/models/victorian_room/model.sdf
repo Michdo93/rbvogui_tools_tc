@@ -6,7 +6,7 @@
         <pose frame=''>0 0 0 0 -0 0</pose>
         <geometry>
           <mesh>
-            <uri>model://victorian_room/meshes/roomcollision.stl</uri>
+            <uri>model://victorian_room/meshes/room_simplified.dae</uri>
             <scale>1.0 1.0 1.0</scale>
           </mesh>
         </geometry>
@@ -17,7 +17,7 @@
         <pose frame=''>0 0 0 0 -0 0</pose>
         <geometry>
           <mesh>
-            <uri>model://victorian_room/meshes/roomcollision.stl</uri>
+            <uri>model://victorian_room/meshes/room_simplified.stl</uri>
             <scale>1.0 1.0 1.0</scale>
           </mesh>
         </geometry>
